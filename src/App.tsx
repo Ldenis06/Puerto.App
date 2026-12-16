@@ -1,3 +1,4 @@
+import { GiftDraw } from './components/GiftDraw';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Expense, ProximityAlert, RouletteResult, User } from './types';
 import {
@@ -371,6 +372,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-black text-white flex flex-col justify-between selection:bg-[#0A84FF] selection:text-white">
       {/* Splash Screen */}
+      {!showSplash && <GiftDraw />}
       {showSplash && <SplashScreen onFinish={finishSplash} />}
 
       {/* Main Container */}

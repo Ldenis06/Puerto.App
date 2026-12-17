@@ -20,7 +20,8 @@ import {
   setLocationSharingEnabled,
 } from './services/storage';
 import { Header } from './components/Header';
-import { TabBar, TabType } from './components/TabBar';
+import { useTabNavigation } from './useTabNavigation';
+import { TabBar } from './components/TabBar';
 import { RuletaTab } from './components/tabs/RuletaTab';
 import { ImpostorTab } from './components/tabs/ImpostorTab';
 import { MapaTab } from './components/tabs/MapaTab';
@@ -60,7 +61,7 @@ export default function App() {
     const stored = getCurrentUser();
     return stored ? { ...stored, avatarUrl: localAvatar(stored.name, stored.avatarUrl) } : null;
   });
-  const [activeTab, setActiveTab] = useState<TabType>('ruleta');
+  const [activeTab, setActiveTab] = useTabNavigation(!!user);
   const [denisProfileSwitchActive, setDenisProfileSwitchActive] = useState(false);
   const [expenses, setExpenses] = useState<Expense[]>(() => getStoredExpenses());
   const [rouletteHistory, setRouletteHistory] = useState<RouletteResult | null>(() => getStoredRoulette());

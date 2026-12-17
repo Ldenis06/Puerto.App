@@ -4,6 +4,7 @@ import App from './App.tsx';
 import './index.css';
 
 if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='refresh')window.dispatchEvent(new Event('puerto-refresh'))});
   window.addEventListener('load', () => {
     navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
       .catch((error) => console.warn('No se pudo activar el modo sin conexión.', error));

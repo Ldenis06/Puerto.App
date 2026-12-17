@@ -20,8 +20,8 @@
 .snow i{position:absolute;top:-6px;border-radius:50%;background:white;opacity:.53;animation:fall linear infinite}
 .harbor main,.harbor .sky,.harbor .giftLink{position:relative;z-index:2}
 .harbor main{z-index:auto}
-.intro svg>path,.intro svg line{stroke-dasharray:90;animation:trace 1.35s ease-out both;filter:drop-shadow(0 0 3px #159aff)}
-.intro h1{animation:enter .55s .8s both}
+.intro svg>path,.intro svg line{stroke-dasharray:90;animation:trace .48s ease-out both;filter:drop-shadow(0 0 3px #159aff)}
+.intro h1{animation:enter .28s .18s both}
 @keyframes enter{from{opacity:0;transform:translateY(9px)}}
 @keyframes trace{from{stroke-dashoffset:90;opacity:.05}}
 @keyframes fall{to{transform:translate(25px,105vh)}}
@@ -92,3 +92,8 @@ dialog[open]{max-width:min(24rem,calc(100% - 32px - var(--left) - var(--right)))
  .sky [data-online]>div>div:first-child{width:36px;height:36px}
  .harbor nav{margin-top:3px}
 }
+
+.harbor main {animation-duration:.2s}
+.harbor nav>div:before{transition-duration:.24s}
+.harbor .animate-fadeIn{animation-duration:.2s}
+@media(prefers-reduced-motion: reduce){.intro *{animation:none!important}}

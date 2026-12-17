@@ -24,6 +24,9 @@ export const RuletaTab: React.FC<Props> = ({ users, onSaveResult, initialResult 
   const [spinDegrees, setSpinDegrees] = useState(0);
   const [activeHighlightName, setActiveHighlightName] = useState<string>('');
   const [result, setResult] = useState<RouletteResult | null>(initialResult || null);
+  React.useEffect(()=>{
+    if(initialResult && !isSpinning && result?.id!==initialResult.id) setResult(initialResult);
+  },[initialResult?.id,isSpinning]);
   const revealResult = React.useRef(false);
   React.useEffect(() => {
     if (!result || !revealResult.current) return;
@@ -210,7 +213,7 @@ export const RuletaTab: React.FC<Props> = ({ users, onSaveResult, initialResult 
       }
 
       const newResult: RouletteResult = {
-        id: `spin-${Date.now()}`,
+        id: `spin-${crypto.randomUUID()}`,
         mode,
         date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         teams,

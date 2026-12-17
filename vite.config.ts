@@ -1,3 +1,4 @@
+import { readFileSync,writeFileSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -9,7 +10,16 @@ export default defineConfig(() => {
     // BASE_PATH keeps local development at / and lets the deployment set that
     // public path without hard-coding a GitHub account name.
     base: process.env.BASE_PATH ?? '/',
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), {
+      name:'puerto-offline',
+      apply:'build',
+      writeBundle(options,bundle){
+        const target=path.join(options.dir!, 'sw.js');
+        const assets=Object.keys(bundle).filter(name=>name.startsWith('assets/'));
+        const worker=readFileSync('public/sw.js','utf8').replace('[/* PRECACHE */]',JSON.stringify(assets));
+        writeFileSync(target,worker);
+      }
+    }],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

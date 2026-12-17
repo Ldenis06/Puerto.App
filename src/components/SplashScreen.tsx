@@ -13,15 +13,15 @@ export const SplashScreen: React.FC<Props> = ({ onFinish }) => {
       setFadeState('fading');
       setTimeout(() => {
         onFinish();
-      }, 400);
-    }, 1400);
+      }, 180);
+    }, 520);
 
     return () => clearTimeout(timer);
   }, [onFinish]);
 
   return (
     <div
-      className={`intro fixed inset-0 z-50 flex flex-col items-center justify-center bg-black transition-opacity duration-400 select-none ${
+      className={`intro fixed inset-0 z-50 flex flex-col items-center justify-center bg-black transition-opacity duration-200 select-none ${
         fadeState === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >

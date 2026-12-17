@@ -1,3 +1,4 @@
+import {enqueue} from '../../group';
 import React, { useEffect, useState } from 'react';
 import { BookOpenText, Check, Clipboard, LoaderCircle, Send, Trash2 } from 'lucide-react';
 import { NotebookNote, NotebookReaction } from '../../types';
@@ -39,8 +40,11 @@ export const LibretasTab: React.FC<Props> = ({ isDenis, isUnavailable = false })
       return;
     }
     void refresh();
-    const timer = window.setInterval(() => void refresh(), 15000);
-    return () => window.clearInterval(timer);
+    const update=()=>{if(!document.hidden)void refresh()};
+    const events=['puerto-libretas_notes','puerto-libretas_reactions','focus','online'];
+    events.forEach(name=>window.addEventListener(name,update));
+    const timer=window.setInterval(update,45000);
+    return ()=>{window.clearInterval(timer);events.forEach(name=>window.removeEventListener(name,update))};
   }, [isUnavailable]);
 
   const publish = async (event: React.FormEvent) => {
@@ -49,7 +53,8 @@ export const LibretasTab: React.FC<Props> = ({ isDenis, isUnavailable = false })
     try {
       setPublishing(true); setError(null);
       const note = await publishNotebookNote(draft.trim());
-      setNotes((current) => [note, ...current]);
+      setNotes((current) => [note, ...current.filter(n=>n.id!==note.id)]);
+      enqueue('denis','note',{id:note.id});
       setDraft(PROFILE_TEMPLATE);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'No se pudo publicar la nota.'); }
     finally { setPublishing(false); }

@@ -10,7 +10,11 @@ export const supabase = createClient(supabaseUrl, supabasePublishableKey);
 export type SharedProfileAvatar = { user_id: string; avatar_data: string };
 export type SharedProfileDescription = { user_id: string; description: string };
 
-async function ensureAnonymousSession(): Promise<string> {
+let pendingSession: Promise<string> | undefined;
+function ensureAnonymousSession(): Promise<string> {
+  return pendingSession ??= openSession().finally(() => { pendingSession = undefined; });
+}
+async function openSession(): Promise<string> {
   const { data: sessionData } = await supabase.auth.getSession();
   if (sessionData.session?.user.id) return sessionData.session.user.id;
   {

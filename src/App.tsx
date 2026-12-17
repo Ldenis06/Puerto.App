@@ -1,3 +1,4 @@
+import {enqueue,joinGroup,useGroup,GroupPanel} from './group';
 import { GiftDraw } from './components/GiftDraw';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Expense, ProximityAlert, RouletteResult, User } from './types';
@@ -23,12 +24,12 @@ import { Header } from './components/Header';
 import { useTabNavigation } from './useTabNavigation';
 import { TabBar } from './components/TabBar';
 import { RuletaTab } from './components/tabs/RuletaTab';
-import { ImpostorTab } from './components/tabs/ImpostorTab';
-import { MapaTab } from './components/tabs/MapaTab';
-import { GastosTab } from './components/tabs/GastosTab';
-import { PerfilTab } from './components/tabs/PerfilTab';
-import { SalidasTab } from './components/tabs/SalidasTab';
-import { LibretasTab } from './components/tabs/LibretasTab';
+const ImpostorTab = React.lazy(() => import('./components/tabs/ImpostorTab').then(module => ({default:module.ImpostorTab})));
+const MapaTab = React.lazy(() => import('./components/tabs/MapaTab').then(module => ({default:module.MapaTab})));
+const GastosTab = React.lazy(() => import('./components/tabs/GastosTab').then(module => ({default:module.GastosTab})));
+const PerfilTab = React.lazy(() => import('./components/tabs/PerfilTab').then(module => ({default:module.PerfilTab})));
+const SalidasTab = React.lazy(() => import('./components/tabs/SalidasTab').then(module => ({default:module.SalidasTab})));
+const LibretasTab = React.lazy(() => import('./components/tabs/LibretasTab').then(module => ({default:module.LibretasTab})));
 import './desktop.css';
 import { Dock } from './Dock';
 import { NameLoginGate } from './components/NameLoginGate';
@@ -74,6 +75,7 @@ export default function App() {
   const [denisProfileSwitchActive, setDenisProfileSwitchActive] = useState(false);
   const [expenses, setExpenses] = useState<Expense[]>(() => getStoredExpenses());
   const [rouletteHistory, setRouletteHistory] = useState<RouletteResult | null>(() => getStoredRoulette());
+  const syncStatus = useGroup(user?.id,setExpenses,setRouletteHistory);
   const finishSplash = useCallback(() => setShowSplash(false), []);
 
   // Remote avatar providers can be blocked by a device, DNS filter, or offline mode.
@@ -121,8 +123,9 @@ export default function App() {
     const onFocus = () => void syncAvatars();
     void syncAvatars();
     window.addEventListener('focus', onFocus);
-    const timer = window.setInterval(() => void syncAvatars(), 30000);
-    return () => { disposed = true; window.removeEventListener('focus', onFocus); window.clearInterval(timer); };
+    window.addEventListener('puerto-profile_avatars',onFocus);
+    const timer = window.setInterval(() => {if(!document.hidden) void syncAvatars()}, 120000);
+    return () => { disposed = true; window.removeEventListener('puerto-profile_avatars',onFocus); window.removeEventListener('focus', onFocus); window.clearInterval(timer); };
   }, [user?.id]);
 
   useEffect(() => {
@@ -151,8 +154,9 @@ export default function App() {
     const onFocus = () => void syncDescriptions();
     void syncDescriptions();
     window.addEventListener('focus', onFocus);
-    const timer = window.setInterval(() => void syncDescriptions(), 30000);
-    return () => { disposed = true; window.removeEventListener('focus', onFocus); window.clearInterval(timer); };
+    window.addEventListener('puerto-profile_descriptions',onFocus);
+    const timer = window.setInterval(() => {if(!document.hidden) void syncDescriptions()}, 120000);
+    return () => { disposed = true; window.removeEventListener('puerto-profile_descriptions',onFocus); window.removeEventListener('focus', onFocus); window.clearInterval(timer); };
   }, [user?.id]);
   // Modals & UI states
   const [showSplash, setShowSplash] = useState(true);
@@ -246,6 +250,9 @@ export default function App() {
         return false;
       }
     }
+    if (password && !denisProfileSwitchActive) {
+      void joinGroup(newUser.id,password).catch(()=>{});
+    }
     const current = users.find((member) => member.id === newUser.id) || newUser;
     setUser(current);
     setCurrentUser(current.id);
@@ -309,7 +316,7 @@ export default function App() {
     const individualQuota = Math.round(newExpData.totalAmount / newExpData.participantIds.length);
     const newExpense: Expense = {
       ...newExpData,
-      id: `exp-${Date.now()}`,
+      id: `exp-sync-${crypto.randomUUID()}`,
       createdAt: new Date().toISOString(),
       isPaid: false,
       individualQuota,
@@ -318,9 +325,11 @@ export default function App() {
     const nextExpenses = [newExpense, ...expenses];
     setExpenses(nextExpenses);
     saveStoredExpenses(nextExpenses);
+    if(user) enqueue(user.id,'expense',newExpense);
   };
 
   const handleMarkAsPaid = (expenseId: string) => {
+    if(user && expenseId.startsWith('exp-sync-')) enqueue(user.id,'paid',{id:expenseId});
     const nextExpenses = expenses.map((exp) => {
       if (exp.id === expenseId) {
         return {
@@ -365,11 +374,13 @@ export default function App() {
     if (user?.id !== 'denis' || user.role !== 'admin') return;
     setExpenses([]);
     clearStoredExpenses();
+    enqueue(user.id,'clear',expenses.filter(e=>e.id.startsWith('exp-sync-')).map(e=>e.id));
   };
 
   const handleSaveRouletteResult = (res: RouletteResult) => {
     setRouletteHistory(res);
     saveStoredRoulette(res);
+    if(user) enqueue(user.id,'spin',res);
   };
 
   // Do not mount the header, navigation, maps, or tab content until a profile
@@ -442,6 +453,12 @@ export default function App() {
 
         {/* Main Content Area based on Active Tab */}
         <main data-tab={activeTab} key={activeTab} className="max-w-xl mx-auto w-full px-4 pt-3 flex-1">
+          {activeTab==='perfil' && <GroupPanel member={user.id} status={syncStatus}/>}
+          {activeTab!=='perfil' && ['join','offline','retry'].includes(syncStatus) &&
+            <button className="mb-3 w-full text-sm rounded-xl p-2 bg-blue-500/10 text-sky-200" onClick={()=>setActiveTab('perfil')}>
+              {syncStatus==='join'?'Conectá tu perfil para sincronizar con el grupo':'Sin conexión al grupo · Cambios pendientes'}
+            </button>}
+          <React.Suspense fallback={<p role="status">Cargando…</p>}>
           {activeTab === 'ruleta' && (
             <RuletaTab
               users={users}
@@ -491,6 +508,7 @@ export default function App() {
               onUseProfileChange={handleUseProfileChange}
             />
           )}
+          </React.Suspense>
         </main>
 
       </div>

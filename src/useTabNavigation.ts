@@ -27,7 +27,7 @@ export function useTabNavigation(enabled: boolean) {
     let start: Touch | undefined;
     const cancel = () => { start = undefined; };
     const restore = () => { cancel(); show(readTab()); };
-    const blocked = () => document.querySelector('dialog[open], .fixed.inset-0:not(.snow)') ||
+    const blocked = () => document.querySelector('dialog[open], .fixed.inset-0') ||
       (window.visualViewport?.scale ?? 1) > 1.01;
     function begin(e: TouchEvent) {
       cancel();

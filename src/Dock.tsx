@@ -115,6 +115,6 @@ export function Dock({children}:{children:ReactNode}){
  id=requestAnimationFrame(play)
  return()=>{cancelAnimationFrame(id);layer.remove()}},[event])
  return <><div className="sky"><canvas ref={canvas} width="2880" height="500" aria-label="Puente de la Mujer y Puerto Madero"/><WeatherContext.Provider value={weather}>{children}</WeatherContext.Provider></div>
- {event!=='Normal'&&<><div className="snow" aria-hidden>{Array.from({length:58},(_,i)=><i key={i} style={{left:i*37%100+'%',animationDelay:-i*.87+'s',animationDuration:9+i%9+'s',width:1+i%3,height:1+i%3}}/>)}</div><div className="lights" aria-hidden>{Array.from({length:19},(_,i)=><i key={i} style={{color:['#ffd989','#ff5f78','#62eaff','#79fbbb'][i%4],marginTop:Math.abs(Math.sin(i*Math.PI/6))*6,animationDelay:-i*.47+'s'}}/>)}</div></>}
+ {event!=='Normal'&&<div className="lights" aria-hidden>{Array.from({length:19},(_,i)=><i key={i} style={{color:['#ffd989','#ff5f78','#62eaff','#79fbbb'][i%4],marginTop:Math.abs(Math.sin(i*Math.PI/6))*6,animationDelay:-i*.47+'s'}}/>)}</div>}
  </>
 }

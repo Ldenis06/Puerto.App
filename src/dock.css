@@ -12,21 +12,18 @@
 .harbor nav button[aria-current=page]{color:#78d6ff;text-shadow:0 0 14px #2fa7ff}
 .harbor nav button span{font-size:clamp(8px,2.35vw,11px)}
 .harbor [data-online=true] img{box-shadow:0 0 0 1.5px #83ffda,0 0 12px #1af7b794}
-.lights,.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lights{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .lights{display:flex;justify-content:space-evenly;z-index:44;max-width:576px;margin:auto;bottom:auto;height:24px}
 .lights i{width:5px;height:7px;border-radius:55%;background:currentColor;box-shadow:0 0 7px currentColor;animation:twinkle 2s infinite alternate}
 .lights i:before{content:"";display:block;height:12px;border-left:1px solid #8095a9;transform:translate(2px,-12px)}
-.snow{z-index:1}
-.snow i{position:absolute;top:-6px;border-radius:50%;background:white;opacity:.53;animation:fall linear infinite}
 .harbor main,.harbor .sky,.harbor .giftLink{position:relative;z-index:2}
 .harbor main{z-index:auto}
 .intro svg>path,.intro svg line{stroke-dasharray:90;animation:trace .48s ease-out both;filter:drop-shadow(0 0 3px #159aff)}
 .intro h1{animation:enter .28s .18s both}
 @keyframes enter{from{opacity:0;transform:translateY(9px)}}
 @keyframes trace{from{stroke-dashoffset:90;opacity:.05}}
-@keyframes fall{to{transform:translate(25px,105vh)}}
 @keyframes twinkle{to{opacity:.46}}
-@media(prefers-reduced-motion:reduce){.harbor *,.harbor *:before{animation:none!important;transition:none!important}.snow{display:none}}
+@media(prefers-reduced-motion:reduce){.harbor *,.harbor *:before{animation:none!important;transition:none!important}}
 .sky{background:var(--sky)}
 .harbor header{padding-top:max(17px,env(safe-area-inset-top))}
 @media(max-width:370px){#user-session-pill>div:last-child{display:none}.harbor header>div:first-child{padding-inline:9px}}

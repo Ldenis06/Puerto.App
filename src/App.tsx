@@ -394,6 +394,7 @@ export default function App() {
           users={users}
           alerts={proximityAlerts}
           onSelectMember={(member) => setInspectedMember(member)}
+          onOpenProfile={() => setActiveTab('perfil')}
           onOpenNotifications={() => setShowNotificationsModal(true)}
           todayBirthdayMember={todayBirthdayMember}
         />

@@ -10,6 +10,7 @@ interface Props {
   users: User[];
   alerts: ProximityAlert[];
   onSelectMember: (user: User) => void;
+  onOpenProfile: () => void;
   onOpenNotifications: () => void;
   todayBirthdayMember?: User | null;
 }
@@ -19,6 +20,7 @@ export const Header: React.FC<Props> = ({
   users,
   alerts,
   onSelectMember,
+  onOpenProfile,
   onOpenNotifications,
   todayBirthdayMember,
 }) => {
@@ -88,10 +90,12 @@ export const Header: React.FC<Props> = ({
             )}
           </button>
 
-          {/* Fixed active profile */}
-          <div
+          <button
             id="user-session-pill"
-            className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-left"
+            type="button"
+            aria-label="Abrir tu perfil"
+            onClick={onOpenProfile}
+            className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-left hover:bg-white/10 active:scale-95 transition"
           >
             {currentUser ? (
               <>
@@ -116,7 +120,7 @@ export const Header: React.FC<Props> = ({
                 <span>Ingresar</span>
               </div>
             )}
-          </div>
+          </button>
         </div>
       </div>
 

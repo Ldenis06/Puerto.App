@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
-const endpoint = 'https://api.open-meteo.com/v1/forecast?latitude=-34.6083&longitude=-58.3644&current=temperature_2m,weather_code,cloud_cover,is_day&timeformat=unixtime';
+const endpoint = 'https://api.open-meteo.com/v1/forecast?latitude=-34.6083&longitude=-58.3644&current=temperature_2m,weather_code,cloud_cover,is_day,precipitation&timeformat=unixtime';
 const period = 15 * 60_000;
 type Weather = { time:number; temperature:number; cover:number; day:boolean; condition:string; rain:boolean; snow:boolean };
 export const WeatherContext = createContext<Weather | null>(null);
@@ -36,12 +36,17 @@ export function useWeather(){
             || Math.abs(now-c.time*1000)>2*period || disposed) return;
         const code = c.weather_code;
         const snow = (code>=71 && code<=77) || code===85 || code===86;
-        const rain = code>=51 && !snow;
-        const condition = code>=95?'Tormenta':snow?'Nevada':code>=80?'Chaparrón':code>=61?'Lluvia':
-          code>=51?'Llovizna':code>=45?'Niebla':code===3?'Cubierto':code===2?'Nublado':code===1?'Pocas nubes':'Despejado';
+        // Open-Meteo reports modeled accumulation for the preceding interval.
+        // Ignore traces below 0.1 mm per 15 minutes in both the label and canvas.
+        const rain = code>=51 && !snow && Number.isFinite(c.precipitation)
+          && Number.isFinite(c.interval) && c.interval>0 && c.precipitation >= 0.1*c.interval/900;
+        const sky = c.cloud_cover>=85?'Cubierto':c.cloud_cover>=45?'Nublado':c.cloud_cover>=15?'Pocas nubes':'Despejado';
+        const condition = snow?'Nevada':rain?
+          (code>=95?'Tormenta':code>=80?'Chaparrón':code>=61?'Lluvia':'Llovizna'):
+          code>=51?sky:code>=45?'Niebla':code===3?'Cubierto':code===2?'Nublado':code===1?'Pocas nubes':'Despejado';
         last = now;
         setWeather({time:c.time*1000,temperature:Math.round(c.temperature_2m),day:!!c.is_day,
-          cover:code>=3?1:c.cloud_cover/100,condition,rain,snow});
+          cover:rain||snow||[3,45,48].includes(code)?1:c.cloud_cover/100,condition,rain,snow});
       } catch { /* Keep the time-based panorama when offline. */ }
       finally {clearTimeout(timer);pending=undefined}
     }

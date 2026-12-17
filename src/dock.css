@@ -1,0 +1,32 @@
+.harbor{background:radial-gradient(ellipse 110% 65% at 50% 18%,color-mix(in srgb,var(--tone) 29%,#040b19),#030711) fixed}
+.harbor header{background:#030a18e6;border:0}
+.sky{position:relative;width:min(100%,576px);margin:auto;overflow:hidden;border-radius:0 0 24px 24px}
+.sky canvas{width:100%;display:block}
+.harbor main{padding-bottom:48px;animation:enter .38s ease-out}
+.harbor main>div>div.border.rounded-\[26px\],.harbor .giftLink{background:linear-gradient(125deg,#ffffff0e,#ffffff03),#071122bd;box-shadow:inset 0 1px #ffffff10,0 8px 21px #0002;border-color:#a4caff32}
+.harbor .giftLink{background:linear-gradient(105deg,#462236aa,#101c38aa);border-color:#ffb89945}
+.harbor nav{bottom:max(10px,env(safe-area-inset-bottom));width:min(97%,560px);margin:auto;border:1px solid #c9eaff36;border-radius:27px;box-shadow:0 8px 24px #0009,inset 0 1px #ffffff19;background:#0b1426cf;backdrop-filter:blur(22px) saturate(160%);padding:0}
+.harbor nav>div{position:relative;padding-inline:4px;gap:0}
+.harbor nav>div:before{content:"";position:absolute;top:5px;bottom:5px;left:4px;width:calc((100% - 8px)/7);transform:translateX(calc(var(--step)*100%));transition:transform .38s cubic-bezier(.2,.9,.25,1.2);border-radius:22px;background:linear-gradient(#389dff52,#008cff21);box-shadow:inset 0 1px #a3deff50}
+.harbor nav button{color:#a5b2ca}
+.harbor nav button[aria-current=page]{color:#78d6ff;text-shadow:0 0 14px #2fa7ff}
+.harbor nav button span{font-size:clamp(8px,2.35vw,11px)}
+.harbor [data-online=true] img{box-shadow:0 0 0 1.5px #83ffda,0 0 12px #1af7b794}
+.lights,.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lights{display:flex;justify-content:space-evenly;z-index:44;max-width:576px;margin:auto;bottom:auto;height:24px}
+.lights i{width:5px;height:7px;border-radius:55%;background:currentColor;box-shadow:0 0 7px currentColor;animation:twinkle 2s infinite alternate}
+.lights i:before{content:"";display:block;height:12px;border-left:1px solid #8095a9;transform:translate(2px,-12px)}
+.snow{z-index:1}
+.snow i{position:absolute;top:-6px;border-radius:50%;background:white;opacity:.53;animation:fall linear infinite}
+.harbor main,.harbor .sky,.harbor .giftLink{position:relative;z-index:2}
+.harbor main{z-index:auto}
+.intro svg>path,.intro svg line{stroke-dasharray:90;animation:trace 1.35s ease-out both;filter:drop-shadow(0 0 3px #159aff)}
+.intro h1{animation:enter .55s .8s both}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+@keyframes trace{from{stroke-dashoffset:90;opacity:.05}}
+@keyframes fall{to{transform:translate(25px,105vh)}}
+@keyframes twinkle{to{opacity:.46}}
+@media(prefers-reduced-motion:reduce){.harbor *,.harbor *:before{animation:none!important;transition:none!important}.snow{display:none}}
+.sky{background:var(--sky)}
+.harbor header{padding-top:max(17px,env(safe-area-inset-top))}
+@media(max-width:370px){#user-session-pill>div:last-child{display:none}.harbor header>div:first-child{padding-inline:9px}}

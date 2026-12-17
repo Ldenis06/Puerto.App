@@ -94,9 +94,9 @@ function Round({ year, users }: { year: number; users: typeof INITIAL_USERS }) {
 
   return <>
     <div className="w-full max-w-xl mx-auto px-4 pt-3">
-      <button className="flex w-full items-center gap-2 bg-white/[0.04] border border-white/10 rounded-2xl p-3 text-sm text-white font-bold"
+      <button className="giftLink flex w-full items-center gap-2 bg-white/[0.04] border border-white/10 rounded-2xl p-3 text-sm text-white font-bold"
         onClick={() => dialog.current?.showModal()}>
-        <Gift size={18} className="text-[#0A84FF]" /> Amigo invisible
+        <span aria-hidden="true" style={{fontSize:19}}>🎁</span> Amigo invisible
         <ChevronRight size={16} className="ml-auto text-zinc-400" />
       </button>
     </div>

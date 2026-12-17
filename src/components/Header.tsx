@@ -1,3 +1,4 @@
+import { supabase } from '../services/supabase';
 import React from 'react';
 import { User, ProximityAlert } from '../types';
 import { PuenteDeLaMujerIcon } from './PuenteDeLaMujerIcon';
@@ -20,6 +21,25 @@ export const Header: React.FC<Props> = ({
   onOpenNotifications,
   todayBirthdayMember,
 }) => {
+  const [online, setOnline] = React.useState<string[]>([]);
+  const memberId = currentUser?.id;
+  React.useEffect(() => {
+    if (!memberId) return;
+    let disposed = false;
+    const channel = supabase.channel('puerto-presence', {config: {private: true}});
+    channel.on('presence', {event: 'sync'}, () => {
+      if (!disposed) setOnline(Object.values(channel.presenceState<{memberId:string}>()).flat().map(p => p.memberId));
+    });
+    channel.subscribe(status => {
+      if (disposed) return;
+      if (status === 'SUBSCRIBED') void channel.track({memberId});
+      else setOnline([]);
+    });
+    return () => {
+      disposed = true;
+      void supabase.removeChannel(channel);
+    };
+  }, [memberId]);
   return (
     <header className="safe-area-top sticky top-0 z-40 bg-black/85 backdrop-blur-2xl border-b border-white/10 shadow-2xl">
       {/* Top Brand Bar */}
@@ -110,6 +130,7 @@ export const Header: React.FC<Props> = ({
             return (
               <button
                 key={u.id}
+                data-online={online.includes(u.id) || isCurrent}
                 id={`carousel-avatar-${u.id}`}
                 type="button"
                 onClick={() => onSelectMember(u)}

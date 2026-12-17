@@ -28,6 +28,7 @@ import { GastosTab } from './components/tabs/GastosTab';
 import { PerfilTab } from './components/tabs/PerfilTab';
 import { SalidasTab } from './components/tabs/SalidasTab';
 import { LibretasTab } from './components/tabs/LibretasTab';
+import { Dock } from './Dock';
 import { NameLoginGate } from './components/NameLoginGate';
 import { MemberProfileModal } from './components/MemberProfileModal';
 import { NotificationsModal } from './components/NotificationsModal';
@@ -370,7 +371,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col justify-between selection:bg-[#0A84FF] selection:text-white">
+    <div className="harbor min-h-screen text-white flex flex-col justify-between selection:bg-[#0A84FF] selection:text-white">
       {/* Splash Screen */}
       {showSplash && <SplashScreen onFinish={finishSplash} />}
 
@@ -385,6 +386,7 @@ export default function App() {
           onOpenNotifications={() => setShowNotificationsModal(true)}
           todayBirthdayMember={todayBirthdayMember}
         />
+        <Dock />
         {!showSplash && <GiftDraw users={users} />}
 
         {/* Private Birthday Alert Banner (if applicable for today) */}
@@ -426,7 +428,7 @@ export default function App() {
         )}
 
         {/* Main Content Area based on Active Tab */}
-        <main className="max-w-xl mx-auto w-full px-4 pt-3 flex-1">
+        <main key={activeTab} className="max-w-xl mx-auto w-full px-4 pt-3 flex-1">
           {activeTab === 'ruleta' && (
             <RuletaTab
               users={users}

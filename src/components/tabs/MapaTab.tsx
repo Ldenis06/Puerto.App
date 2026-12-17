@@ -158,11 +158,12 @@ export const MapaTab: React.FC<Props> = ({
     mapInstanceRef.current = map;
 
     // Invalidate size on mount
-    setTimeout(() => {
+    const resizeTimer=setTimeout(() => {
       map.invalidateSize();
     }, 200);
 
     return () => {
+      clearTimeout(resizeTimer);
       map.remove();
       mapInstanceRef.current = null;
     };

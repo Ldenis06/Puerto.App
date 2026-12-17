@@ -21,7 +21,7 @@ export const TabBar: React.FC<Props> = ({ activeTab, onChangeTab, pendingDebtCou
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-2xl border-t border-white/10 pb-[env(safe-area-inset-bottom,16px)]">
+    <nav style={{"--step":tabs.findIndex(t=>t.id===activeTab)} as React.CSSProperties} className="fixed bottom-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-2xl border-t border-white/10 pb-[env(safe-area-inset-bottom,16px)]">
       <div className="mx-auto grid max-w-xl grid-cols-7 gap-0.5 px-1 py-2">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -32,7 +32,7 @@ export const TabBar: React.FC<Props> = ({ activeTab, onChangeTab, pendingDebtCou
               key={tab.id}
               id={`tab-btn-${tab.id}`}
               type="button"
-              onClick={() => onChangeTab(tab.id)}
+              aria-current={isActive?"page":undefined} onClick={() => {navigator.vibrate?.(12);onChangeTab(tab.id);window.scrollTo(0,0)}}
               className={`relative flex min-w-0 flex-col items-center justify-center px-0 py-1 transition-all duration-200 active:scale-95 ${
                 isActive ? 'text-[#0A84FF]' : 'text-zinc-500 hover:text-zinc-300'
               }`}

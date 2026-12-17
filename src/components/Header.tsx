@@ -36,6 +36,13 @@ export const Header: React.FC<Props> = ({
                 App
               </span>
             </h1>
+            <svg aria-hidden="true" className="puerto-sleigh" viewBox="0 0 126 18" width="126" height="18" fill="none">
+              <path d="M23 9l-5 6m72-6 5 6M9 15.5h98c17 0 20-14 12-14-4 0-5 5-1 5"
+                stroke="#FFD274" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M1 1q5 0 10 2.5Q15 5 22 5h75q7 0 12-3-3 9-14 9H18Q8 11 1 1" fill="#E51E3D" />
+              <path d="M1 1q5 0 10 2.5Q15 5 22 5h75q7 0 12-3" stroke="#FFE19A" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M19 8h76" stroke="#FF6475" strokeLinecap="round" />
+            </svg>
             <p className="text-[10px] text-zinc-400 font-medium tracking-wide flex items-center gap-1 mt-0.5">
               <span>Puerto Madero • 6 Integrantes</span>
             </p>

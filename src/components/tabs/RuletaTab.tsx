@@ -24,6 +24,16 @@ export const RuletaTab: React.FC<Props> = ({ users, onSaveResult, initialResult 
   const [spinDegrees, setSpinDegrees] = useState(0);
   const [activeHighlightName, setActiveHighlightName] = useState<string>('');
   const [result, setResult] = useState<RouletteResult | null>(initialResult || null);
+  const revealResult = React.useRef(false);
+  React.useEffect(() => {
+    if (!result || !revealResult.current) return;
+    revealResult.current = false;
+    if (!matchMedia('(min-width:960px) and (min-height:520px)').matches) return;
+    document.querySelector('.wheel-result')?.scrollIntoView({
+      block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }, [result]);
+
   const [copiedNotification, setCopiedNotification] = useState(false);
 
   const activeUsers = users.filter((u) => presentMap[u.id]);
@@ -207,6 +217,7 @@ export const RuletaTab: React.FC<Props> = ({ users, onSaveResult, initialResult 
         answer,
       };
 
+      revealResult.current = true;
       setResult(newResult);
       setIsSpinning(false);
       if (onSaveResult) {
@@ -383,7 +394,7 @@ export const RuletaTab: React.FC<Props> = ({ users, onSaveResult, initialResult 
       </div>}
 
       {/* Visual Spinning Wheel & Action Button */}
-      <div className="p-6 rounded-[26px] bg-gradient-to-b from-white/[0.06] to-black/60 border border-white/10 text-center relative overflow-hidden">
+      <div className="wheel-panel p-6 rounded-[26px] bg-gradient-to-b from-white/[0.06] to-black/60 border border-white/10 text-center relative overflow-hidden">
         {/* Glow ambient background */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-[#0A84FF]/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -445,7 +456,7 @@ export const RuletaTab: React.FC<Props> = ({ users, onSaveResult, initialResult 
 
       {/* Sorteo Result Showcase */}
       {result && (
-        <div className="p-5 rounded-[26px] bg-white/[0.05] border border-white/15 backdrop-blur-xl animate-scaleUp">
+        <div className="wheel-result p-5 rounded-[26px] bg-white/[0.05] border border-white/15 backdrop-blur-xl animate-scaleUp">
           <div className="flex items-center justify-between mb-4">
             <div>
               <span className="text-[10px] text-[#5AC8FA] font-black uppercase tracking-widest bg-[#0A84FF]/20 px-2 py-0.5 rounded-md">

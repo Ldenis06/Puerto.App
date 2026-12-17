@@ -1,0 +1,102 @@
+@media (min-width:960px) and (min-height:520px) {
+  .harbor {--page:min(1160px,92%);--pane:rgba(9,20,41,.84)}
+  .harbor .app-scroll {scroll-padding-top:96px;scrollbar-width:thin;scrollbar-color:#295076 #060c17}
+  .harbor .app-scroll>.sky header {
+    max-width:none;margin-inline:auto;width:var(--page);height:clamp(200px,16vw,250px);
+    flex-direction:row;align-items:center;padding:0;gap:20%;
+  }
+  .harbor .sky canvas {object-fit:cover}
+  .harbor .app-scroll .sky:after {background:linear-gradient(90deg,#030a1be8,transparent 42%,transparent 58%,#030a1be8),linear-gradient(transparent 54%,#040b1ac9)}
+  .harbor .sky header>div:first-child {zoom:1;display:contents}
+  .harbor .sky header>div:first-child>div:first-child {gap:16px;align-self:center}
+  .harbor .sky header h1 {font-size:30px}
+  .harbor .sky header p {font-size:13px}
+  .harbor .sky .puerto-sleigh {width:176px;height:22px}
+  .harbor .sky header>div:first-child>div:first-child>div:first-child {padding:12px;border-radius:18px}
+  .harbor .sky header>div:first-child svg[aria-label] {width:46px;height:46px}
+  .harbor .sky header>div:first-child>div:last-child {position:absolute;right:0;top:18px}
+  .harbor .sky header>div:last-child {width:37%;margin:50px 0 0;padding:0}
+  .harbor .sky header [data-online]>div>div:first-child {width:clamp(44px,4vw,54px);height:clamp(44px,4vw,54px)}
+  .harbor .sky header [data-online]>span {font-size:12px;margin-top:6px}
+  .harbor .lights {max-width:none}
+  .harbor .app-scroll>nav {
+    position:sticky;top:0;z-index:40;width:100%;margin:0;border:0;border-radius:0;
+    border-bottom:1px solid #b6d6ff24;background:#060e20ef;box-shadow:0 6px 28px #01051136
+  }
+  .harbor nav>div {max-width:var(--page);padding-block:10px}
+  .harbor nav>div:before {top:9px;bottom:9px;border-radius:14px}
+  .harbor nav button {flex-direction:row;gap:10px;border-radius:14px}
+  .harbor nav button>span:not(.absolute) {font-size:14px;margin:0;color:inherit}
+  .harbor nav button>span.absolute {display:none}
+  .harbor nav button svg {width:20px;height:20px}
+  .harbor button:enabled,.profile-picker button:enabled {cursor:pointer}
+  .harbor button:enabled:hover {filter:brightness(1.2)}
+  .harbor nav button:hover {background:#ffffff0b}
+  :focus-visible {outline:2px solid #66cbff;outline-offset:3px}
+  .harbor .app-scroll>main,.harbor .app-scroll>div:has(>.giftLink){
+    width:var(--page);max-width:1160px;padding:24px 0 32px;margin:auto
+  }
+  .harbor .app-scroll>div:has(>.giftLink){padding-bottom:0}
+  .harbor main>div>div.border,.harbor main>div>section.border {padding:22px}
+  .harbor main h2 {font-size:21px;line-height:1.35}
+  .harbor main .text-xs {font-size:14px;line-height:1.5}
+  .harbor main .text-\[11px\] {font-size:13px;line-height:1.45}
+  .harbor main[data-tab=ruleta]>div,.harbor main[data-tab=perfil]>div,
+  .harbor main[data-tab=impostor]>div:has(#impostor-count) {
+    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;
+  }
+  .harbor main[data-tab]>div>[class] {min-width:0}
+  .harbor main:is([data-tab=ruleta],[data-tab=perfil],[data-tab=impostor])>div>*{margin-block:0}
+  .harbor main[data-tab=ruleta]>div>div:first-child{gap:12px}
+  .harbor main[data-tab=ruleta]>div>div:first-child>div:last-child {white-space:nowrap}
+  .harbor main[data-tab=ruleta]>div>div:nth-child(2) {padding:6px}
+  .harbor main[data-tab=ruleta]>div>div:nth-child(2) button {font-size:13px}
+  .harbor main[data-tab=ruleta] .wheel-panel {
+    grid-column:2;grid-row:1/4;display:flex;flex-direction:column;justify-content:center;
+    background:radial-gradient(ellipse at 50% 38%,#0d53a36b,transparent 62%),var(--pane)
+  }
+  .harbor .wheel-panel>.w-44 {width:218px;height:218px;margin-bottom:30px}
+  .harbor main[data-tab=ruleta] .wheel-result {grid-column:1/-1}
+  .harbor main[data-tab=ruleta] .grid-cols-2.sm\:grid-cols-3 button {padding:14px 10px}
+  .harbor main[data-tab=perfil]>div>div:first-child:has(button:not(.fixed)){grid-column:1/-1}
+  .harbor main[data-tab=perfil]>div>div:first-child>button {width:auto;margin-left:auto}
+  .harbor main[data-tab=impostor] section:first-child {grid-column:1/-1}
+  .harbor main[data-tab=impostor] section:nth-child(2) {grid-row:2/4}
+  .harbor main[data-tab=impostor]>div:not(:has(#impostor-count)) {max-width:650px;margin:auto;display:grid;gap:16px}
+  .harbor main[data-tab=salidas] .overflow-x-auto {flex-wrap:wrap;overflow:visible}
+  .harbor main[data-tab=salidas]>section>div:first-child {padding:28px}
+  .harbor main[data-tab=salidas]>section>div:first-child>.mt-5 {display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .harbor main[data-tab=salidas] .mt-5>* {margin:0}
+  .harbor main[data-tab=salidas] .mt-5>button {grid-column:1/-1}
+  .harbor main[data-tab=mapa]>div>div:has(#puerto-madero-leaflet-map){padding:0;height:clamp(420px,54vh,720px);isolation:isolate}
+  .harbor main[data-tab=mapa] .overflow-x-auto {flex-wrap:wrap}
+  .harbor .app-scroll>main:is([data-tab=gastos],[data-tab=libretas]){max-width:900px}
+  .profile-picker>.mx-auto {max-width:650px}
+  .profile-picker .grid-cols-2 {grid-template-columns:repeat(3,1fr)}
+  .profile-picker section {padding:36px}
+}
+@media (min-width:960px) and (min-height:520px) {
+  .harbor .app-scroll>.sky header>div:last-child {max-width:none}
+  .harbor .app-scroll>.sky header>div:first-child>div:first-child {text-shadow:0 1px 8px #02091c}
+  .harbor main[data-tab=mapa]>div{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(315px,1fr);gap:16px}
+  .harbor main[data-tab=mapa]>div>div{margin:0;grid-column:1/-1}
+  .harbor main[data-tab=mapa]>div>div:has(#puerto-madero-leaflet-map){grid-column:1;grid-row:1/5;height:auto;min-height:550px}
+  .harbor main[data-tab=mapa]>div>div:not(:has(#puerto-madero-leaflet-map)){grid-column:2}
+  .harbor main[data-tab=mapa]>div>div:first-child>div:first-child{flex-direction:column;align-items:stretch}
+  .harbor main[data-tab=mapa] .overflow-x-auto>button{flex:1 1 125px;white-space:normal}
+  .harbor main[data-tab=mapa] .leaflet-container{background:#15243b}
+  .harbor main[data-tab=mapa] .leaflet-container img.leaflet-tile:not(.leaflet-tile-loaded){visibility:hidden}
+  .harbor main[data-tab=mapa] .leaflet-container .leaflet-tile-loaded{visibility:visible}
+  .harbor main[data-tab=ruleta] .wheel-result{scroll-margin-top:86px}
+  .harbor .app-scroll>main{padding-bottom:48px}
+}
+@media(min-width:1441px) and (min-height:520px){
+  .harbor .app-scroll>.sky header{height:min(310px,17.36vw)}
+  .harbor .sky canvas{max-width:1786px;left:50%;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+}
+@media (min-width:960px) and (min-height:520px) {
+  .harbor main[data-tab=mapa] .border-pink-500 {flex-direction:column;align-items:stretch}
+  .harbor main[data-tab=mapa] .border-pink-500 .text-pink-200\/90 {flex-wrap:wrap}
+  .harbor main[data-tab=mapa] .border-pink-500 button {justify-content:center}
+  .harbor main[data-tab=ruleta] .wheel-result {scroll-margin-bottom:22px}
+}

@@ -21,7 +21,7 @@ export const TabBar: React.FC<Props> = ({ activeTab, onChangeTab, pendingDebtCou
   ];
 
   return (
-    <nav style={{"--step":tabs.findIndex(t=>t.id===activeTab)} as React.CSSProperties} className="fixed bottom-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-2xl border-t border-white/10 pb-[env(safe-area-inset-bottom,16px)]">
+    <nav aria-label="Secciones" style={{"--step":tabs.findIndex(t=>t.id===activeTab)} as React.CSSProperties} className="fixed bottom-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-2xl border-t border-white/10 pb-[env(safe-area-inset-bottom,16px)]">
       <div className="mx-auto grid max-w-xl grid-cols-7 gap-0.5 px-1 py-2">
         {tabs.map((tab) => {
           const Icon = tab.icon;

@@ -29,6 +29,7 @@ import { GastosTab } from './components/tabs/GastosTab';
 import { PerfilTab } from './components/tabs/PerfilTab';
 import { SalidasTab } from './components/tabs/SalidasTab';
 import { LibretasTab } from './components/tabs/LibretasTab';
+import './desktop.css';
 import { Dock } from './Dock';
 import { NameLoginGate } from './components/NameLoginGate';
 import { MemberProfileModal } from './components/MemberProfileModal';
@@ -55,7 +56,15 @@ function localAvatar(name: string, url: string) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
+const wideScreen = window.matchMedia('(min-width: 960px) and (min-height: 520px)');
+
 export default function App() {
+  const [desktop, setDesktop] = useState(wideScreen.matches);
+  useEffect(() => {
+    const resize = () => setDesktop(wideScreen.matches);
+    wideScreen.addEventListener('change', resize);
+    return () => wideScreen.removeEventListener('change', resize);
+  }, []);
   const [users, setUsers] = useState<User[]>(() => getStoredUsers().map((member) => ({ ...member, avatarUrl: localAvatar(member.name, member.avatarUrl) })));
   const [user, setUser] = useState<User | null>(() => {
     const stored = getCurrentUser();
@@ -72,7 +81,7 @@ export default function App() {
   useEffect(() => {
     const handleImageError = (event: Event) => {
       const image = event.target;
-      if (!(image instanceof HTMLImageElement) || image.dataset.avatarFallback === 'true') return;
+      if (!(image instanceof HTMLImageElement) || image.classList.contains('leaflet-tile') || image.dataset.avatarFallback === 'true') return;
       image.dataset.avatarFallback = 'true';
       const label = image.alt?.trim() || 'Usuario';
       const initials = label.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
@@ -371,6 +380,7 @@ export default function App() {
       : <NameLoginGate users={users} onLogin={handleLogin} skipPassword={denisProfileSwitchActive} />;
   }
 
+  const navigation = <TabBar activeTab={activeTab} onChangeTab={setActiveTab} pendingDebtCount={pendingDebtCount} />;
   return (
     <div className="harbor min-h-screen text-white flex flex-col justify-between selection:bg-[#0A84FF] selection:text-white">
       {/* Splash Screen */}
@@ -388,6 +398,7 @@ export default function App() {
           todayBirthdayMember={todayBirthdayMember}
         />
         </Dock>
+        {desktop && navigation}
         {!showSplash && <GiftDraw users={users} />}
 
         {/* Private Birthday Alert Banner (if applicable for today) */}
@@ -429,7 +440,7 @@ export default function App() {
         )}
 
         {/* Main Content Area based on Active Tab */}
-        <main key={activeTab} className="max-w-xl mx-auto w-full px-4 pt-3 flex-1">
+        <main data-tab={activeTab} key={activeTab} className="max-w-xl mx-auto w-full px-4 pt-3 flex-1">
           {activeTab === 'ruleta' && (
             <RuletaTab
               users={users}
@@ -482,11 +493,7 @@ export default function App() {
         </main>
 
       </div>
-        <TabBar
-          activeTab={activeTab}
-          onChangeTab={(tab) => setActiveTab(tab)}
-          pendingDebtCount={pendingDebtCount}
-        />
+      {!desktop && navigation}
 
       {/* Inspected Member Profile Modal (Carousel tap) */}
       <MemberProfileModal

@@ -532,10 +532,7 @@ export const RuletaTab: React.FC<Props> = ({ users, onSaveResult, initialResult 
               </div>
             ))}
           </div>
-
-          <p className="text-[11px] text-zinc-500 text-center mt-4">
-            Balanceado con algoritmo Fisher-Yates: 2 equipos oficiales con suplente rotativo subrayado.
-          </p></>}
+          </>}
         </div>
       )}
     </div>

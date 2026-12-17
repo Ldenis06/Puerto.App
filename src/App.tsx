@@ -372,7 +372,6 @@ export default function App() {
   return (
     <div className="min-h-screen bg-black text-white flex flex-col justify-between selection:bg-[#0A84FF] selection:text-white">
       {/* Splash Screen */}
-      {!showSplash && <GiftDraw />}
       {showSplash && <SplashScreen onFinish={finishSplash} />}
 
       {/* Main Container */}
@@ -386,6 +385,7 @@ export default function App() {
           onOpenNotifications={() => setShowNotificationsModal(true)}
           todayBirthdayMember={todayBirthdayMember}
         />
+        {!showSplash && <GiftDraw users={users} />}
 
         {/* Private Birthday Alert Banner (if applicable for today) */}
         {birthdayInfo && (

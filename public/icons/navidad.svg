@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#000"/>
+  <g transform="translate(42 106) scale(.79)"><path d="M70 373 Q256 347 442 373" fill="none" stroke="#fff" stroke-width="25" stroke-linecap="round"/>
+  <path d="M143 364 L305 98" fill="none" stroke="url(#water)" stroke-width="32" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M305 98 L210 364 M305 98 L262 364 M305 98 L326 364 M305 98 L390 364" fill="none" stroke="url(#water)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M83 424 Q256 399 429 424" fill="none" stroke="#0a84ff" stroke-width="10" opacity=".45" stroke-dasharray="18 18"/>
+<g transform="scale(8)"><g transform="translate(38 11) rotate(17)">
+        <path fill="#ed233d" d="M-15 0Q-12-23 0-23Q11-24 21-10Q13-14 11-11L15 0Z"/>
+        <path fill="#af102b" d="M3-20Q10-18 11-11L15 0H-12Q5-4 3-20"/>
+        <path fill="#ff6874" d="M-11-6Q-8-20-1-20Q-7-16-11-6"/>
+        <rect x="-18" y="-5" width="36" height="10" rx="5" fill="#d4e3f7"/>
+        <rect x="-18" y="-6" width="36" height="8" rx="4" fill="#fff"/>
+        <circle cx="21" cy="-10" r="6" fill="#d4e3f7"/>
+        <circle cx="20" cy="-11" r="5" fill="#fff"/>
+      </g></g></g></svg>

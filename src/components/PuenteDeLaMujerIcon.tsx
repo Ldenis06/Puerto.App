@@ -7,7 +7,7 @@ interface Props {
 }
 
 export const PuenteDeLaMujerIcon: React.FC<Props> = ({
-  className = 'w-8 h-8',
+  className = '',
   size = 36,
   withBackground = false,
 }) => {
@@ -100,6 +100,17 @@ export const PuenteDeLaMujerIcon: React.FC<Props> = ({
 
       {/* Mast needle tip glow point */}
       <circle cx="39" cy="11" r="1.8" fill="#FFFFFF" filter={`url(#${glowId})`} />
+    <g className="santa-hat" aria-hidden="true">
+      <g transform="translate(38 11) rotate(17)">
+        <path fill="#ed233d" d="M-15 0Q-12-23 0-23Q11-24 21-10Q13-14 11-11L15 0Z"/>
+        <path fill="#af102b" d="M3-20Q10-18 11-11L15 0H-12Q5-4 3-20"/>
+        <path fill="#ff6874" d="M-11-6Q-8-20-1-20Q-7-16-11-6"/>
+        <rect x="-18" y="-5" width="36" height="10" rx="5" fill="#d4e3f7"/>
+        <rect x="-18" y="-6" width="36" height="8" rx="4" fill="#fff"/>
+        <circle cx="21" cy="-10" r="6" fill="#d4e3f7"/>
+        <circle cx="20" cy="-11" r="5" fill="#fff"/>
+      </g>
+      </g>
     </svg>
   );
 };

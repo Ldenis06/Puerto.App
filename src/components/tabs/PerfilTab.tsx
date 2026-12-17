@@ -1,8 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Camera, Check, Repeat2, Save, ShieldCheck, Sparkles, Trash2, Upload, User as UserIcon } from 'lucide-react';
+import { Maximize, Minimize, Camera, Check, Repeat2, Save, ShieldCheck, Sparkles, Trash2, Upload, User as UserIcon } from 'lucide-react';
 import { User } from '../../types';
 
 interface Props { currentUser: User | null; users: User[]; onUpdateUser: (updatedUser: User) => void; onUpdateAvatar: (avatarUrl: string, password?: string) => Promise<void>; onUpdateAiDescription: (userId: string, description: string, password: string) => Promise<void>; isAdmin: boolean; onClearAllExpenses: () => void; canChangeProfile: boolean; unlimitedProfileChange?: boolean; onUseProfileChange: () => void; }
+
+function ScreenMode(){
+  const [full,setFull]=useState(!!document.fullscreenElement)
+  const [error,setError]=useState(false)
+  useEffect(()=>{
+    const sync=()=>setFull(!!document.fullscreenElement)
+    document.addEventListener('fullscreenchange',sync)
+    return ()=>document.removeEventListener('fullscreenchange',sync)
+  },[])
+  if(!document.fullscreenEnabled || matchMedia('(display-mode: fullscreen)').matches && !full)return null
+  return <div>
+    <button type="button" className="flex items-center gap-2 p-3 rounded-2xl border border-white/15 text-sm w-full bg-white/5" onClick={async()=>{
+      setError(false)
+      try{
+        if(document.fullscreenElement)await document.exitFullscreen()
+        else await document.documentElement.requestFullscreen({navigationUI:'hide'})
+      }catch{setError(true)}
+    }}>{full?<Minimize size={18}/>:<Maximize size={18}/>}{full?'Salir de pantalla completa':'Pantalla completa'}</button>
+    {error&&<p role="status">El navegador no permitió cambiar el modo de pantalla.</p>}
+  </div>
+}
 
 export const PerfilTab: React.FC<Props> = ({ currentUser, users, onUpdateUser, onUpdateAvatar, onUpdateAiDescription, isAdmin, onClearAllExpenses, canChangeProfile, unlimitedProfileChange = false, onUseProfileChange }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -59,6 +80,7 @@ export const PerfilTab: React.FC<Props> = ({ currentUser, users, onUpdateUser, o
     finally { setDescriptionSaving(false); }
   };
   return <div className="space-y-4 pb-24 animate-fadeIn">
+    <ScreenMode/>
     <section className="relative overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-b from-white/[0.06] to-zinc-950/80 p-5 text-center backdrop-blur-xl">
       <div className="relative mx-auto mb-3 w-24"><div className="h-24 w-24 rounded-full bg-gradient-to-tr from-[#0A84FF] to-[#5AC8FA] p-1 shadow-[0_0_20px_rgba(10,132,255,0.4)]"><img src={currentUser.avatarUrl} alt={currentUser.name} className="h-full w-full rounded-full bg-black object-cover" /></div><div className="absolute bottom-0 right-0 flex gap-1"><button type="button" onClick={() => fileInputRef.current?.click()} className="rounded-full border-2 border-black bg-[#0A84FF] p-2 text-white" title="Subir foto"><Upload className="h-3.5 w-3.5" /></button><button type="button" onClick={() => cameraInputRef.current?.click()} className="rounded-full border-2 border-black bg-zinc-800 p-2 text-white" title="Tomar foto"><Camera className="h-3.5 w-3.5" /></button></div><input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={(event) => event.target.files?.[0] && updateAvatar(event.target.files[0])} /><input ref={cameraInputRef} type="file" accept="image/*" capture="user" className="hidden" onChange={(event) => event.target.files?.[0] && updateAvatar(event.target.files[0])} /></div>
       <h2 className="text-xl font-extrabold text-white">{currentUser.name}</h2>{isAdmin && <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-[#0A84FF]/40 bg-[#0A84FF]/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#5AC8FA]"><ShieldCheck className="h-3.5 w-3.5" /> Administración</span>}<p className="mt-1 text-xs text-zinc-400">🎂 Cumpleaños: {currentUser.birthday} <span className="px-1">•</span> 📍 Puerto Madero</p>{avatarSaving && <p className="mt-3 text-xs text-[#5AC8FA]">Sincronizando foto...</p>}{avatarError && <p className="mt-3 text-xs text-red-300">{avatarError}</p>}

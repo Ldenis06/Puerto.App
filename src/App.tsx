@@ -376,8 +376,8 @@ export default function App() {
       {showSplash && <SplashScreen onFinish={finishSplash} />}
 
       {/* Main Container */}
-      <div className="w-full flex-1 flex flex-col">
-        {/* Sticky iOS Header */}
+      <div className="app-scroll">
+        <Dock>
         <Header
           currentUser={user}
           users={users}
@@ -386,7 +386,7 @@ export default function App() {
           onOpenNotifications={() => setShowNotificationsModal(true)}
           todayBirthdayMember={todayBirthdayMember}
         />
-        <Dock />
+        </Dock>
         {!showSplash && <GiftDraw users={users} />}
 
         {/* Private Birthday Alert Banner (if applicable for today) */}
@@ -480,14 +480,12 @@ export default function App() {
           )}
         </main>
 
-        {/* Fixed iOS Tab Bar */}
+      </div>
         <TabBar
           activeTab={activeTab}
           onChangeTab={(tab) => setActiveTab(tab)}
           pendingDebtCount={pendingDebtCount}
         />
-      </div>
-
 
       {/* Inspected Member Profile Modal (Carousel tap) */}
       <MemberProfileModal

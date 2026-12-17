@@ -320,7 +320,7 @@ export const RuletaTab: React.FC<Props> = ({ users, onSaveResult, initialResult 
 
       {/* Control de Presentes (Toggles) */}
       {mode !== 'yesno' && <div className="p-4 rounded-[26px] bg-white/[0.04] border border-white/10 backdrop-blur-xl">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-wrap gap-2 items-center justify-between mb-3">
           <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-300 uppercase tracking-wider">
             <Users className="w-3.5 h-3.5 text-[#0A84FF]" />
             <span>Control de Presentes ({activeUsers.length}/6)</span>

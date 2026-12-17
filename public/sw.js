@@ -1,4 +1,4 @@
-const CACHE_NAME = 'puerto-app-v6';
+const CACHE_NAME = 'puerto-app-v7';
 const APP_SHELL = ['./', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -9,7 +9,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(
-      keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)),
+      keys.filter((key) => key.startsWith('puerto-app-') && key !== CACHE_NAME).map((key) => caches.delete(key)),
     )),
   );
   self.clients.claim();

@@ -1,16 +1,17 @@
+import type { ReactNode } from "react"
 import {useEffect,useRef,useState} from 'react'
 import './dock.css'
 const palettes=[['#071629','#54c5fd','#b6edff'],['#030d2a','#1463dc','#8adfff'],['#180c38','#9453ce','#ff9960'],['#030924','#153782','#388bff'],['#020416','#12134b','#5365b3']]
 function panorama(canvas:HTMLCanvasElement,m:number){
  const c=canvas.getContext('2d')!, [top,mid,edge]=palettes[m]
  let seed=475;const r=()=> (seed=seed*16807%2147483647)/2147483647
- c.setTransform(3,0,0,3,0,0)
+ c.setTransform(2,0,0,2,1020,124)
  function rect(x:number,y:number,w:number,h:number,color:string|CanvasGradient){c.fillStyle=color;c.fillRect(x,y,w,h)}
  function line(x:number,y:number,u:number,v:number,color:string,w:number){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=w;c.strokeStyle=color;c.stroke()}
- let sky=c.createLinearGradient(0,0,0,134);sky.addColorStop(0,top);sky.addColorStop(.54,mid);sky.addColorStop(.73,edge);sky.addColorStop(.75,mid);sky.addColorStop(1,'#050c1b');rect(0,0,420,134,sky)
+ let sky=c.createLinearGradient(0,-62,0,188);sky.addColorStop(0,top);sky.addColorStop(.49,mid);sky.addColorStop(.635,edge);sky.addColorStop(.65,mid);sky.addColorStop(1,'#050c1b');rect(-510,-62,1440,250,sky)
  c.save()
  if(m<2)c.globalAlpha=0
- for(let i=0;i<(m===4?230:85);i++)rect(r()*420,r()*72,r()+.2,.8,'#ffffff88')
+ for(let i=0;i<(m===4?230:85);i++)rect(r()*1440-510,r()*134-62,r()+.2,.8,'#ffffff88')
  c.restore()
  if(m<2){
    const x=m===0?131:284,y=m===0?48:28
@@ -29,7 +30,7 @@ function panorama(canvas:HTMLCanvasElement,m:number){
  }else{
  c.shadowBlur=42;c.shadowColor=edge;c.fillStyle=m===2?'#ffe6ae':'#e7f7ff';c.beginPath();c.arc(286, m===2?78:35,m===2?16:7,0,7);c.fill();c.shadowBlur=0
  }
- for(let layer=0;layer<2;layer++)for(let x=0;x<420;){
+ for(let layer=0;layer<2;layer++)for(let x=-510;x<930;){
  let w=6+r()*16,h=7+r()*(Math.abs(x-210)>102?68:18),y=99-h
  c.globalAlpha=layer?.95:.42
  rect(x,y,w,h,'#06142b');rect(x+2,y-3,w*.6,3,'#071934');rect(x,y,w,.7,edge)
@@ -37,7 +38,7 @@ function panorama(canvas:HTMLCanvasElement,m:number){
  for(let i=x+2;i<x+w-1;i+=3)for(let j=y+2;j<97;j+=3.5)if(r()>.42)rect(i,j,1.6,1,r()>.67?'#ffce8f':r()>.4?'#79bbff':'#29467d')
  x+=w+r()*3}
  c.globalAlpha=1
- for(let i=0;i<72;i++){let x=r()*420,col=i%3?'#92daff':'#ffcb75';rect(x,98,1.7,1,col);for(let j=0;j<30;j++){c.globalAlpha=r()*.7*(1-j/30);rect(x+r()*6-3,100+j,1+r()*5,.7,col)}}
+ for(let i=0;i<248;i++){let x=r()*1440-510,col=i%3?'#92daff':'#ffcb75';rect(x,98,1.7,1,col);for(let j=0;j<68;j++){c.globalAlpha=r()*.7*(1-j/68);rect(x+r()*9-4,100+j,1+r()*5,.7,col)}}
  c.globalAlpha=1
  for(let x=174;x<=281;x+=7)line(244,18,x,91,'#e1f6ffcc',.55)
  line(156,94,245,16,'#fff',3);line(157,96,244,19,'#76cfff',2)
@@ -53,7 +54,7 @@ function clock(){
  const event=day==='2026-12-31'||day==='2027-01-01'?'Año Nuevo':day>='2026-12-17'&&day<'2026-12-31'?'Navidad':'Normal'
  return {m:h<6?4:h<12?0:h<17?1:h<21?2:3,event}
 }
-export function Dock(){
+export function Dock({children}:{children:ReactNode}){
  const canvas=useRef<HTMLCanvasElement>(null)
  const [{m,event},tick]=useState(clock)
  useEffect(()=>{
@@ -104,7 +105,7 @@ export function Dock(){
  }
  id=requestAnimationFrame(play)
  return()=>{cancelAnimationFrame(id);layer.remove()}},[event])
- return <><div className="sky"><canvas ref={canvas} width="1260" height="402" aria-label="Puente de la Mujer y Puerto Madero"/></div>
+ return <><div className="sky"><canvas ref={canvas} width="2880" height="500" aria-label="Puente de la Mujer y Puerto Madero"/>{children}</div>
  {event!=='Normal'&&<><div className="snow" aria-hidden>{Array.from({length:58},(_,i)=><i key={i} style={{left:i*37%100+'%',animationDelay:-i*.87+'s',animationDuration:9+i%9+'s',width:1+i%3,height:1+i%3}}/>)}</div><div className="lights" aria-hidden>{Array.from({length:19},(_,i)=><i key={i} style={{color:['#ffd989','#ff5f78','#62eaff','#79fbbb'][i%4],marginTop:Math.abs(Math.sin(i*Math.PI/6))*6,animationDelay:-i*.47+'s'}}/>)}</div></>}
  </>
 }

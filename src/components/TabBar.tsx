@@ -32,7 +32,7 @@ export const TabBar: React.FC<Props> = ({ activeTab, onChangeTab, pendingDebtCou
               key={tab.id}
               id={`tab-btn-${tab.id}`}
               type="button"
-              aria-current={isActive?"page":undefined} onClick={() => {navigator.vibrate?.(12);onChangeTab(tab.id);window.scrollTo(0,0)}}
+              aria-current={isActive?"page":undefined} onClick={() => {navigator.vibrate?.(12);onChangeTab(tab.id);document.querySelector('.app-scroll')?.scrollTo(0,0)}}
               className={`relative flex min-w-0 flex-col items-center justify-center px-0 py-1 transition-all duration-200 active:scale-95 ${
                 isActive ? 'text-[#0A84FF]' : 'text-zinc-500 hover:text-zinc-300'
               }`}

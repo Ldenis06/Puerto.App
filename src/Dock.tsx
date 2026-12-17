@@ -1,8 +1,9 @@
+import { WeatherContext, useWeather, clouds, animateDock } from './weather'
 import type { ReactNode } from "react"
 import {useEffect,useRef,useState} from 'react'
 import './dock.css'
 const palettes=[['#071629','#54c5fd','#b6edff'],['#030d2a','#1463dc','#8adfff'],['#180c38','#9453ce','#ff9960'],['#030924','#153782','#388bff'],['#020416','#12134b','#5365b3']]
-function panorama(canvas:HTMLCanvasElement,m:number){
+function panorama(canvas:HTMLCanvasElement,m:number,weather:ReturnType<typeof useWeather>){
  const c=canvas.getContext('2d')!, [top,mid,edge]=palettes[m]
  let seed=475;const r=()=> (seed=seed*16807%2147483647)/2147483647
  c.setTransform(2,0,0,2,1020,124)
@@ -10,10 +11,12 @@ function panorama(canvas:HTMLCanvasElement,m:number){
  function line(x:number,y:number,u:number,v:number,color:string,w:number){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=w;c.strokeStyle=color;c.stroke()}
  let sky=c.createLinearGradient(0,-62,0,188);sky.addColorStop(0,top);sky.addColorStop(.49,mid);sky.addColorStop(.635,edge);sky.addColorStop(.65,mid);sky.addColorStop(1,'#050c1b');rect(-510,-62,1440,250,sky)
  c.save()
- if(m<2)c.globalAlpha=0
+ if(weather?.day ?? (m<2))c.globalAlpha=0
  for(let i=0;i<(m===4?230:85);i++)rect(r()*1440-510,r()*134-62,r()+.2,.8,'#ffffff88')
  c.restore()
- if(m<2){
+ if(!weather || weather.cover<.86){
+ if(weather?.day ?? (m<3)){
+ if(m!==2){
    const x=m===0?131:284,y=m===0?48:28
    const glow=c.createRadialGradient(x,y,8,x,y,48)
    glow.addColorStop(0,'#fffba5ed');glow.addColorStop(.32,'#ffbe4280');glow.addColorStop(1,'#ffc44300')
@@ -28,8 +31,13 @@ function panorama(canvas:HTMLCanvasElement,m:number){
    c.fillStyle=disk;c.beginPath();c.arc(x,y,11,0,2*Math.PI);c.fill()
    c.restore()
  }else{
- c.shadowBlur=42;c.shadowColor=edge;c.fillStyle=m===2?'#ffe6ae':'#e7f7ff';c.beginPath();c.arc(286, m===2?78:35,m===2?16:7,0,7);c.fill();c.shadowBlur=0
+   c.fillStyle='#ffe6ae';c.beginPath();c.arc(286,78,16,0,7);c.fill()
  }
+ }else{
+ c.shadowBlur=42;c.shadowColor=edge;c.fillStyle='#e7f7ff';c.beginPath();c.arc(286,35,7,0,7);c.fill();c.shadowBlur=0
+ }
+ }
+ if(weather)clouds(c,weather)
  for(let layer=0;layer<2;layer++)for(let x=-510;x<930;){
  let w=6+r()*16,h=7+r()*(Math.abs(x-210)>102?68:18),y=99-h
  c.globalAlpha=layer?.95:.42
@@ -55,6 +63,7 @@ function clock(){
  return {m:h<6?4:h<12?0:h<17?1:h<21?2:3,event}
 }
 export function Dock({children}:{children:ReactNode}){
+ const weather=useWeather()
  const canvas=useRef<HTMLCanvasElement>(null)
  const [{m,event},tick]=useState(clock)
  useEffect(()=>{
@@ -68,7 +77,7 @@ export function Dock({children}:{children:ReactNode}){
    document.addEventListener('visibilitychange',update)
    return()=>{clearTimeout(id);document.removeEventListener('visibilitychange',update)}
  },[])
- useEffect(()=>{panorama(canvas.current!,m);document.documentElement.style.setProperty('--sky',palettes[m][0]);document.documentElement.style.setProperty('--tone',palettes[m][1])},[m])
+ useEffect(()=>{panorama(canvas.current!,m,weather);document.documentElement.style.setProperty('--sky',palettes[m][0]);document.documentElement.style.setProperty('--tone',palettes[m][1]);return animateDock(canvas.current!,weather)},[m,weather])
  useEffect(()=>{
  if(event!=='Año Nuevo'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  const layer=document.createElement('canvas')
@@ -105,7 +114,7 @@ export function Dock({children}:{children:ReactNode}){
  }
  id=requestAnimationFrame(play)
  return()=>{cancelAnimationFrame(id);layer.remove()}},[event])
- return <><div className="sky"><canvas ref={canvas} width="2880" height="500" aria-label="Puente de la Mujer y Puerto Madero"/>{children}</div>
+ return <><div className="sky"><canvas ref={canvas} width="2880" height="500" aria-label="Puente de la Mujer y Puerto Madero"/><WeatherContext.Provider value={weather}>{children}</WeatherContext.Provider></div>
  {event!=='Normal'&&<><div className="snow" aria-hidden>{Array.from({length:58},(_,i)=><i key={i} style={{left:i*37%100+'%',animationDelay:-i*.87+'s',animationDuration:9+i%9+'s',width:1+i%3,height:1+i%3}}/>)}</div><div className="lights" aria-hidden>{Array.from({length:19},(_,i)=><i key={i} style={{color:['#ffd989','#ff5f78','#62eaff','#79fbbb'][i%4],marginTop:Math.abs(Math.sin(i*Math.PI/6))*6,animationDelay:-i*.47+'s'}}/>)}</div></>}
  </>
 }

@@ -1,3 +1,4 @@
+import { WeatherLabel } from '../weather';
 import { supabase } from '../services/supabase';
 import React from 'react';
 import { User, ProximityAlert } from '../types';
@@ -64,7 +65,7 @@ export const Header: React.FC<Props> = ({
               <path d="M19 8h76" stroke="#FF6475" strokeLinecap="round" />
             </svg>
             <p className="text-[10px] text-zinc-400 font-medium tracking-wide flex items-center gap-1 mt-0.5">
-              <span>Puerto Madero • 6 Integrantes</span>
+              <WeatherLabel />
             </p>
           </div>
         </div>

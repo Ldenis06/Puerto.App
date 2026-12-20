@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { RouletteMode, RouletteResult, RouletteTeam, User } from '../../types';
 import confetti from 'canvas-confetti';
-import { Check, Dices, RotateCcw, Share2, Sparkles, Users } from 'lucide-react';
+import { Check, Timer, ChevronRight, Dices, RotateCcw, Share2, Sparkles, Users } from 'lucide-react';
 
 interface Props {
   users: User[];
@@ -279,6 +279,15 @@ export const RuletaTab: React.FC<Props> = ({ users, onSaveResult, initialResult 
           {mode === 'yesno' ? '2 opciones' : `${activeUsers.length} presentes`}
         </div>
       </div>
+
+      <a href="./turnos.html" className="flex items-center gap-3 rounded-2xl border border-sky-400/25 bg-sky-500/10 px-4 py-3 text-sky-300 active:bg-sky-500/20">
+        <Timer size={24} />
+        <span className="flex-1">
+          <strong className="block text-white">Apretá Ya</strong>
+          <span className="text-xs">5, 10, 15 o 30 segundos por turno</span>
+        </span>
+        <ChevronRight size={20} />
+      </a>
 
       {/* Mode Selector Segmented Control (iOS style) */}
       <div className="grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-zinc-900/80 p-1 sm:grid-cols-4">

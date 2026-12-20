@@ -1,0 +1,55 @@
+<!doctype html><html lang="es-AR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030918"><title>Apretá Ya · Puerto App</title><link rel="icon" href="/icons/icon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#030816;color:white;font:16px system-ui,-apple-system,sans-serif;--light:#6ce5ff;--accent:#1085ff;--base:#093473;--deep:#05172f;isolation:isolate}
+body.danger{--light:#ff967d;--accent:#ff3655;--base:#841e39;--deep:#310f21}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,var(--deep),transparent 68%);z-index:-3}
+#dock{position:fixed;bottom:0;width:100%;height:clamp(105px,21dvh,240px);object-fit:cover;opacity:.76;mask-image:linear-gradient(transparent,#000 50%,#000 70%,#0008);z-index:-2;pointer-events:none}
+button{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;user-select:none;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:0}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+button:disabled{cursor:default}button[hidden]{display:none}
+svg{display:block}
+main{max-width:490px;margin:auto;min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+header{width:100%;display:flex;gap:9px;align-items:center}
+header img{width:38px;border:1px solid #264161;border-radius:12px;box-shadow:0 0 15px #067dff38}
+header strong{font-size:19px;letter-spacing:-.7px;margin-right:auto}header strong span{color:#46b2ff}
+header button{background:#101d32;border:1px solid #ffffff1c;border-radius:50%;width:42px;height:42px}
+#sound[aria-pressed=true]{color:#70d6ff;background:#0a2547;border-color:#1665ad}
+section{width:100%;display:flex;flex-direction:column;align-items:center;margin:auto 0;padding:clamp(12px,3vh,32px) 0 clamp(72px,14dvh,164px)}
+h1{margin:0 0 18px;font-size:clamp(30px,4.5dvh,44px);letter-spacing:-1.6px;font-weight:850;line-height:1.1}
+h1 em{color:#44bdff;font-style:normal}
+#options{border-radius:19px;width:100%;max-width:365px;display:flex;background:#0d192d;border:1px solid #ffffff19;padding:5px}
+#options button{flex:1;height:42px;font-weight:700;letter-spacing:-.2px;color:#a4b6cd;border-radius:14px}
+#options button[aria-pressed=true]{color:white;background:linear-gradient(135deg,#0267ee,#0c99ff);box-shadow:inset 0 1px #ffffff55,0 3px 14px #007aff55}
+#pad{width:min(100%,clamp(222px,43dvh,390px));aspect-ratio:1;position:relative;border-radius:50%;margin:clamp(10px,2.8dvh,30px) auto 0;container-type:inline-size;background:radial-gradient(circle,#061226 66%,#122d4f 70%);box-shadow:0 0 0 1px #9dbdfe20,0 16px 46px #0007,0 0 60px color-mix(in srgb,var(--accent) 17%,transparent);transition:transform .1s;flex:none;outline-offset:6px}
+#pad:active:not(:disabled){transform:scale(.967)}
+#pad>*{pointer-events:none}
+.ring{position:absolute;width:100%;inset:0;fill:none;stroke-width:5}
+#progress{stroke:var(--light);stroke-linecap:round;filter:drop-shadow(0 0 3px var(--accent))}
+.ticks{position:absolute;inset:7%;background:repeating-conic-gradient(from -0.35deg,#a8d6ff8f 0deg .7deg,transparent .7deg 6deg);border-radius:50%;mask-image:radial-gradient(closest-side,transparent 94%,black 95%)}
+.face{position:absolute;inset:11%;border-radius:50%;border:1px solid color-mix(in srgb,var(--light) 40%,transparent);background:radial-gradient(ellipse at 50% 110%,var(--base),var(--deep) 76%);box-shadow:inset 0 1px 15px #ffffff0a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#status{text-transform:uppercase;font-size:4cqw;letter-spacing:.16em;font-weight:800;color:var(--light)}
+#value{font:800 34cqw/1.06 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.07em;margin-right:.07em}
+.action{margin-top:2cqw;font-size:4.35cqw;font-weight:680;display:flex;align-items:center;gap:6px}
+#actionIcon svg{width:5cqw;height:5cqw;color:var(--light)}
+#hint{margin:20px 0 0;color:#c0cde1;font-size:14px;line-height:1.45;max-width:300px;text-wrap:balance;text-shadow:0 1px 5px #02050b}
+footer{display:flex;gap:12px;margin-top:15px}
+footer button{background:#10233cf5;border:1px solid #ffffff22;border-radius:15px;padding:0 18px;height:46px;font-size:14px;font-weight:650}
+[data-phase=ready] footer,[data-phase=lost] #pause{display:none}
+[data-phase=lost] #reset{background:#087cf5;padding:0 36px}
+[data-phase=lost] #status{font-size:5cqw}
+@media(max-height:780px){section{padding:12px 0 42px}h1{margin-bottom:10px}#pad{margin-top:12px;width:min(100%,40dvh)}#hint{margin-top:12px}footer{margin-top:10px}#options button{height:36px}}
+@media(orientation:landscape) and (max-height:600px){main{max-width:860px}section{display:grid;grid-template-columns:1fr 1fr;justify-items:center;padding:8px 0;gap:6px}#pad{grid-area:1/2/5/3;width:min(100%,72dvh);margin:0}#hint,h1,footer{margin:0}#dock{opacity:.26}}
+</style></head><body data-phase="ready">
+<canvas id="dock" width="2880" height="500" aria-hidden="true"></canvas>
+<main><header><a href="./" aria-label="Volver a Puerto App" style="color:white;font-size:28px;text-decoration:none;padding:4px">‹</a><img src="/icons/icon.svg" alt=""><strong>Puerto <span>App</span></strong><button id="fullscreen" aria-label="Pantalla completa"></button><button id="sound" aria-label="Sonido" aria-pressed="true"></button></header>
+<section><h1>Apretá <em>Ya</em></h1>
+<div id="options" role="group" aria-label="Segundos por turno"><button value="5">5 s</button><button value="10">10 s</button><button value="15">15 s</button><button value="30">30 s</button></div>
+<button id="pad">
+<svg class="ring" viewBox="0 0 300 300"><circle cx="150" cy="150" r="139" stroke="#203552"/><circle id="progress" cx="150" cy="150" r="139" pathLength="100" stroke-dasharray="100" transform="rotate(-90 150 150)"/></svg>
+<span class="ticks"></span><span class="face"><span id="status" aria-live="polite"></span><span id="value" role="timer"></span><span class="action"><span id="actionIcon"></span><span id="prompt"></span></span></span>
+</button>
+<p id="hint"></p><footer><button id="pause"><span id="pauseIcon"></span><span id="pauseText"></span></button><button id="reset"><span id="resetIcon"></span><span id="resetText"></span></button></footer>
+</section></main><script type="module" src="/src/turnos.ts"></script></body></html>

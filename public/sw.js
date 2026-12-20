@@ -1,7 +1,7 @@
 const FILES = [/* PRECACHE */];
-const CACHE = 'puerto-app-v8-' + (FILES.find(f=>/index-.*\.js$/.test(f)) || 'dev');
+const CACHE = 'puerto-app-v9-' + (FILES.find(f=>/index-.*\.js$/.test(f)) || 'dev');
 const ROOT = self.registration.scope;
-const assets = ['./','./manifest.webmanifest','./navidad.webmanifest','./icons/icon.svg','./icons/navidad.svg',...FILES];
+const assets = ['./','./turnos.html','./manifest.webmanifest','./navidad.webmanifest','./icons/icon.svg','./icons/navidad.svg',...FILES];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   await cache.addAll(assets.map(path=>new Request(new URL(path,ROOT),{cache:'reload'})));
@@ -21,7 +21,7 @@ self.addEventListener('fetch',event=>{
       return await cache.match(ROOT)||fetch(req);
     })());
   }else if(assets.some(f=>new URL(f,ROOT).href===req.url)){
-    event.respondWith((async()=>await (await caches.open(CACHE)).match(req)||fetch(req))());
+    event.respondWith((async()=>await (await caches.open(CACHE)).match(req,{ignoreVary:true})||fetch(req))());
   }
 });
 self.addEventListener('push',event=>{

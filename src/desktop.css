@@ -49,10 +49,10 @@
   .harbor main:is([data-tab=ruleta],[data-tab=perfil],[data-tab=impostor])>div>*{margin-block:0}
   .harbor main[data-tab=ruleta]>div>div:first-child{gap:12px}
   .harbor main[data-tab=ruleta]>div>div:first-child>div:last-child {white-space:nowrap}
-  .harbor main[data-tab=ruleta]>div>div:nth-child(2) {padding:6px}
-  .harbor main[data-tab=ruleta]>div>div:nth-child(2) button {font-size:13px}
+  .harbor main[data-tab=ruleta]>div>div:nth-child(3) {padding:6px}
+  .harbor main[data-tab=ruleta]>div>div:nth-child(3) button {font-size:13px}
   .harbor main[data-tab=ruleta] .wheel-panel {
-    grid-column:2;grid-row:1/4;display:flex;flex-direction:column;justify-content:center;
+    grid-column:2;grid-row:1/5;display:flex;flex-direction:column;justify-content:center;
     background:radial-gradient(ellipse at 50% 38%,#0d53a36b,transparent 62%),var(--pane)
   }
   .harbor .wheel-panel>.w-44 {width:218px;height:218px;margin-bottom:30px}

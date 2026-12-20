@@ -10,6 +10,7 @@ export default defineConfig(() => {
     // BASE_PATH keeps local development at / and lets the deployment set that
     // public path without hard-coding a GitHub account name.
     base: process.env.BASE_PATH ?? '/',
+    build: { rollupOptions: { input: ['index.html', 'turnos.html'] } },
     plugins: [react(), tailwindcss(), {
       name:'puerto-offline',
       apply:'build',

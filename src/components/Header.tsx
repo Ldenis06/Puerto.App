@@ -75,20 +75,22 @@ export const Header: React.FC<Props> = ({
         {/* User Session Pill & Notifications */}
         <div className="flex items-center gap-2">
           {/* Notification icon with badge */}
-          <button
-            id="notifications-button"
-            type="button"
-            onClick={onOpenNotifications}
-            className="relative p-2 rounded-full bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 transition text-zinc-300"
-            aria-label="Ver notificaciones privadas"
-          >
-            <Bell className="w-4 h-4" />
-            {alerts.length > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#FF375F] text-[9px] font-bold text-white rounded-full flex items-center justify-center animate-pulse shadow-[0_0_8px_#FF375F]">
-                {alerts.length}
-              </span>
-            )}
-          </button>
+          {memberId === 'denis' && (
+            <button
+              id="notifications-button"
+              type="button"
+              onClick={onOpenNotifications}
+              className="relative p-2 rounded-full bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 transition text-zinc-300"
+              aria-label="Ver notificaciones privadas"
+            >
+              <Bell className="w-4 h-4" />
+              {alerts.length > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#FF375F] text-[9px] font-bold text-white rounded-full flex items-center justify-center animate-pulse shadow-[0_0_8px_#FF375F]">
+                  {alerts.length}
+                </span>
+              )}
+            </button>
+          )}
 
           <button
             id="user-session-pill"

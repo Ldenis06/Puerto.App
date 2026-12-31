@@ -6,7 +6,14 @@ import './index.css';
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='refresh')window.dispatchEvent(new Event('puerto-refresh'))});
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { updateViaCache: 'none' })
+      .then(registration => {
+        const update = () => registration.update().catch(() => {});
+        window.addEventListener('online', update);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) update();
+        });
+      })
       .catch((error) => console.warn('No se pudo activar el modo sin conexión.', error));
   });
 }

@@ -40,7 +40,7 @@ export function Dock({children}:{children:ReactNode}){
  let id=0
  function play(now:number){
  const time=(now-start)/1000
- const target=document.querySelector('dialog[aria-labelledby="gift-title"][open]') || document.body
+ const target=document.body
  if(layer.parentNode!==target)target.append(layer)
  ctx.clearRect(0,0,w,h)
  ctx.globalCompositeOperation='lighter'

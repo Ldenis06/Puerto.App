@@ -1,5 +1,4 @@
 import {enqueue,joinGroup,useGroup,GroupPanel} from './group';
-import { GiftDraw } from './components/GiftDraw';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Expense, ProximityAlert, RouletteResult, User } from './types';
 import {
@@ -411,7 +410,6 @@ export default function App() {
         />
         </Dock>
         {desktop && navigation}
-        {!showSplash && <GiftDraw users={users} />}
 
         {/* Private Birthday Alert Banner (if applicable for today) */}
         {birthdayInfo && (
